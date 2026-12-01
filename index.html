@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Serena — Cuidado que acolhe</title>
+  <meta name="description" content="Clínica Serena (fictícia): consultas, exames e acompanhamento em Brasília-DF. Projeto acadêmico de Desenvolvimento de Interfaces.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Fontes do Google: Poppins (títulos), Inter (texto) e Atkinson Hyperlegible (opção de leitura fácil) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Framework CSS: só o grid do Bootstrap 5.3 (arquivo local) -->
+  <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__linha">
+      <a href="index.html" class="logo" aria-label="Clínica Serena, página inicial">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span>Clínica Serena</span>
+      </a>
+      <nav class="menu" id="menuPrincipal" aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio" aria-current="page">Início</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#medicos">Médicos</a></li>
+          <li><a href="#estrutura">Estrutura</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="acoes">
+
+        <a href="#contato" class="botao botao--primario esconder-celular">Agendar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="selo">Atendimento humanizado em Brasília-DF</p>
+            <h1 id="titulo-hero">Cuidado que acolhe, do check-up ao acompanhamento.</h1>
+            <p class="hero__texto">Consultas, exames e acompanhamento com uma equipe que escuta você. Agende online em poucos cliques.</p>
+            <div class="hero__botoes">
+              <a href="#contato" class="botao botao--primario">Agendar consulta</a>
+              <a href="#estrutura" class="botao botao--contorno">Conheça a clínica</a>
+            </div>
+            <dl class="numeros">
+              <div><dt>Especialidades</dt><dd>12</dd></div>
+              <div><dt>Profissionais</dt><dd>30+</dd></div>
+              <div><dt>Seg. a sáb.</dt><dd>8h–20h</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero__arte">
+              <img src="assets/img/hero.svg" alt="Ilustração de uma médica sorrindo" width="560" height="480">
+              <div class="cartao-flutuante" aria-hidden="true">
+                <span>Próxima consulta</span>
+                <strong>Hoje, 14h · Cardiologia</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <p class="rodape__marca">Clínica Serena</p>
+          <p>Cuidado que acolhe.<br>Projeto acadêmico, clínica fictícia.</p>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="rodape__titulo">Navegação</h2>
+          <ul>
+            <li><a href="#especialidades">Especialidades</a></li>
+            <li><a href="#medicos">Médicos</a></li>
+            <li><a href="#estrutura">Estrutura</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="rodape__titulo">Acesso</h2>
+          <ul>
+            <li><a href="login.html">Área do paciente</a></li>
+            <li><a href="#" data-abrir-acessibilidade>Acessibilidade</a></li>
+            <li><a href="https://github.com/portelateam/clinica-serena">Código no GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="rodape__copy">© 2026 Clínica Serena (fictícia). Desenvolvido por Caio Portela Marques, ADS UniCEUB.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

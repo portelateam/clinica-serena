@@ -1,0 +1,194 @@
+/* =========================================================
+   Clínica Serena — folha de estilo principal
+   Projeto Final de Desenvolvimento de Interfaces (UniCEUB)
+   Autor: Caio Portela Marques
+   Organização:
+   1. Tokens de cor (claro)   2. Base   3. Componentes
+   4. Seções                   5. Temas e acessibilidade
+   ========================================================= */
+
+/* ---------- 1. Tokens (os mesmos nomes do Figma) ---------- */
+:root {
+  --cor-fundo: #F4F8F7;
+  --cor-superficie: #FFFFFF;
+  --cor-superficie-alt: #E6F2EF;
+  --cor-texto: #10262E;
+  --cor-texto-suave: #4A5D63;
+  --cor-primaria: #0E7468;
+  --cor-primaria-hover: #0A5C53;
+  --cor-sobre-primaria: #FFFFFF;
+  --cor-destaque: #1F4E8C;
+  --cor-borda: #CFE0DC;
+  --cor-pessego: #F6C9A8;
+  --cor-erro: #B42318;
+  --cor-sucesso: #0E7468;
+  --cor-rodape: #10262E;
+  --cor-texto-rodape: #E7F2EF;
+  --cor-foco: #1F4E8C;
+
+  --fonte-titulo: "Poppins", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+  --raio-grande: 24px;
+  --raio-medio: 14px;
+  --sombra: 0 8px 24px rgba(16, 38, 46, 0.12);
+  --entrelinha: 1.6;
+  --espaco-letra: normal;
+  --transicao: 0.2s ease;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: var(--entrelinha);
+  letter-spacing: var(--espaco-letra);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  transition: background var(--transicao), color var(--transicao);
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  color: var(--cor-texto);
+}
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--cor-destaque); }
+a:hover { text-decoration: underline; }
+
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Foco visível em tudo que é clicável (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pular-link {
+  position: absolute; left: 1rem; top: -100px;
+  background: var(--cor-primaria); color: var(--cor-sobre-primaria);
+  padding: 0.75rem 1rem; border-radius: 8px; z-index: 100;
+  font-weight: 600;
+}
+.pular-link:focus { top: 1rem; }
+
+main:focus { outline: none; }
+
+/* ---------- 3. Componentes ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 600 1rem var(--fonte-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transicao), color var(--transicao);
+}
+.botao:hover { text-decoration: none; }
+.botao--primario { background: var(--cor-primaria); color: var(--cor-sobre-primaria); }
+.botao--primario:hover { background: var(--cor-primaria-hover); }
+.botao--contorno { background: transparent; color: var(--cor-primaria); border-color: var(--cor-primaria); }
+.botao--contorno:hover { background: var(--cor-superficie-alt); }
+
+.botao-icone {
+  width: 44px; height: 44px;
+  display: inline-grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  cursor: pointer;
+}
+.botao-icone:hover { background: var(--cor-superficie-alt); }
+
+.link { font-weight: 500; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* ---------- 4. Seções ---------- */
+
+/* Cabeçalho */
+.cabecalho {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.cabecalho__linha {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 76px;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  font: 700 1.35rem var(--fonte-titulo);
+  color: var(--cor-texto); text-decoration: none;
+}
+.logo:hover { text-decoration: none; }
+.menu ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.menu a { color: var(--cor-texto); text-decoration: none; font-weight: 500; padding: 0.5rem 0; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--cor-primaria); }
+.acoes { display: flex; align-items: center; gap: 0.75rem; }
+
+/* Hero */
+.hero { padding: 5.5rem 0; }
+.selo {
+  display: inline-block;
+  background: var(--cor-superficie-alt); color: var(--cor-primaria);
+  font-weight: 500; font-size: 0.9rem;
+  padding: 0.35rem 0.9rem; border-radius: 999px;
+}
+.hero h1 { max-width: 17ch; margin-top: 1rem; }
+.hero__texto { font-size: 1.15rem; color: var(--cor-texto-suave); max-width: 46ch; }
+.hero__botoes { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.75rem 0 2rem; }
+.numeros { display: flex; gap: 2.5rem; margin: 0; }
+.numeros div { display: flex; flex-direction: column-reverse; }
+.numeros dd { margin: 0; font: 700 1.75rem var(--fonte-titulo); color: var(--cor-primaria); }
+.numeros dt { font-size: 0.9rem; color: var(--cor-texto-suave); }
+.hero__arte { position: relative; }
+.hero__arte img { border-radius: 32px; width: 100%; }
+.cartao-flutuante {
+  position: absolute; top: 1.5rem; left: 1.5rem;
+  display: flex; flex-direction: column;
+  background: var(--cor-superficie);
+  padding: 1rem 1.25rem; border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+.cartao-flutuante span { font-size: 0.85rem; color: var(--cor-texto-suave); }
+.cartao-flutuante strong { font-size: 0.95rem; }
+
+/* Seções gerais */
+.secao { padding: 5rem 0; }
+.secao--superficie { background: var(--cor-superficie); }
+.cabeca-secao { margin-bottom: 2.5rem; }
+.sobretitulo { color: var(--cor-primaria); font-weight: 600; margin-bottom: 0.25rem; }
+
+/* Rodapé */
+.rodape { background: var(--cor-rodape); color: var(--cor-texto-rodape); padding: 3.5rem 0 2rem; }
+.rodape__marca { font: 700 1.25rem var(--fonte-titulo); margin-bottom: 0.5rem; }
+.rodape__titulo { font: 600 1.05rem var(--fonte-titulo); color: var(--cor-texto-rodape); }
+.rodape ul { list-style: none; margin: 0; padding: 0; }
+.rodape li { margin-bottom: 0.4rem; }
+.rodape a { color: var(--cor-texto-rodape); text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+.rodape__copy { border-top: 1px solid rgba(231, 242, 239, 0.25); margin-top: 2rem; padding-top: 1.5rem; font-size: 0.9rem; }
+
