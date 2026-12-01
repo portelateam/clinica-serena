@@ -403,3 +403,96 @@ main:focus { outline: none; }
 [data-tema="escuro"] .slide img,
 [data-tema="escuro"] .medico img { filter: brightness(0.85); }
 
+/* ---------- 6. Opções de acessibilidade ---------- */
+.alto-contraste {
+  --cor-fundo: #000000;
+  --cor-superficie: #000000;
+  --cor-superficie-alt: #1A1A1A;
+  --cor-texto: #FFFFFF;
+  --cor-texto-suave: #FFFFFF;
+  --cor-primaria: #FFE14D;
+  --cor-primaria-hover: #FFF099;
+  --cor-sobre-primaria: #000000;
+  --cor-destaque: #FFE14D;
+  --cor-borda: #FFFFFF;
+  --cor-pessego: #FFE14D;
+  --cor-erro: #FF9B8F;
+  --cor-rodape: #000000;
+  --cor-texto-rodape: #FFFFFF;
+  --cor-foco: #00E5FF;
+}
+.alto-contraste .resultados mark { color: #000; }
+.alto-contraste img { filter: grayscale(1) contrast(1.2) !important; }
+.destacar-links a:not(.botao) { text-decoration: underline !important; text-underline-offset: 3px; }
+.espaco-maior { --entrelinha: 1.9; --espaco-letra: 0.04em; }
+.espaco-maior p { word-spacing: 0.12em; }
+.leitura-facil body, .leitura-facil h1, .leitura-facil h2, .leitura-facil h3,
+.leitura-facil button, .leitura-facil input, .leitura-facil select, .leitura-facil textarea,
+.leitura-facil .logo, .leitura-facil .numeros dd {
+  font-family: "Atkinson Hyperlegible", var(--fonte-texto) !important;
+}
+.reduzir-animacoes *, .reduzir-animacoes *::before {
+  transition: none !important; animation: none !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Painel lateral */
+.painel-fundo { position: fixed; inset: 0; background: rgba(16, 38, 46, 0.45); z-index: 90; }
+.painel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
+  width: min(420px, 100%);
+  overflow-y: auto;
+  background: var(--cor-superficie);
+  padding: 2rem;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.2);
+}
+.painel[hidden], .painel-fundo[hidden] { display: none; }
+.painel__cabeca { display: flex; justify-content: space-between; align-items: center; }
+.painel__cabeca h2 { font-size: 1.5rem; margin: 0; }
+.painel__fechar {
+  border: 0; background: transparent; color: var(--cor-destaque);
+  font: 500 1rem var(--fonte-texto); cursor: pointer; min-height: 44px; padding: 0 0.5rem;
+}
+.painel__texto { color: var(--cor-texto-suave); font-size: 0.95rem; margin-top: 0.75rem; }
+.painel__grupo { border: 0; padding: 0; margin: 0 0 1rem; }
+.painel__grupo legend { font-weight: 600; margin-bottom: 0.6rem; }
+.painel__fonte { display: flex; align-items: center; gap: 0.5rem; }
+.painel__fonte button, .painel__fonte output {
+  min-width: 64px; min-height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--cor-borda); border-radius: 10px;
+  background: transparent; color: var(--cor-texto);
+  font: 600 1rem var(--fonte-texto);
+}
+.painel__fonte button { cursor: pointer; }
+.painel__fonte output { background: var(--cor-superficie-alt); }
+.interruptor {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--cor-borda);
+  cursor: pointer;
+}
+.interruptor span { display: flex; flex-direction: column; }
+.interruptor small { color: var(--cor-texto-suave); font-size: 0.85rem; }
+.interruptor input {
+  appearance: none; -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 52px; height: 30px; margin: 0;
+  border-radius: 15px;
+  background: var(--cor-texto-suave);
+  position: relative; cursor: pointer;
+  transition: background var(--transicao);
+}
+.interruptor input::before {
+  content: ""; position: absolute; top: 4px; left: 4px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--cor-superficie);
+  transition: transform var(--transicao);
+}
+.interruptor input:checked { background: var(--cor-primaria); }
+.interruptor input:checked::before { transform: translateX(22px); }
+.painel .botao { margin-top: 1.25rem; }
+

@@ -47,6 +47,11 @@
           <span class="visualmente-oculto">Modo escuro</span>
         </button>
 
+        <button class="botao-icone" id="botaoAcessibilidade" aria-expanded="false" aria-controls="painelAcessibilidade" title="Opções de acessibilidade">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8h14M12 8v6M9 21l3-7 3 7"/></svg>
+          <span class="visualmente-oculto">Acessibilidade</span>
+        </button>
+
         <a href="#contato" class="botao botao--primario esconder-celular">Agendar</a>
       </div>
     </div>
@@ -381,6 +386,33 @@
       <p class="rodape__copy">© 2026 Clínica Serena (fictícia). Desenvolvido por Caio Portela Marques, ADS UniCEUB.</p>
     </div>
   </footer>
+
+  <!-- ===== PAINEL DE ACESSIBILIDADE ===== -->
+  <div class="painel-fundo" id="painelFundo" hidden></div>
+  <aside class="painel" id="painelAcessibilidade" role="dialog" aria-modal="true" aria-labelledby="titulo-painel" hidden>
+    <div class="painel__cabeca">
+      <h2 id="titulo-painel">Acessibilidade</h2>
+      <button class="painel__fechar" id="fecharPainel">Fechar <span aria-hidden="true">✕</span></button>
+    </div>
+    <p class="painel__texto">Ajuste o site do seu jeito. As escolhas ficam salvas neste navegador.</p>
+    <fieldset class="painel__grupo">
+      <legend>Tamanho do texto</legend>
+      <div class="painel__fonte">
+        <button data-fonte="-1" aria-label="Diminuir texto">A−</button>
+        <output id="tamanhoAtual" aria-live="polite">100%</output>
+        <button data-fonte="1" aria-label="Aumentar texto">A+</button>
+      </div>
+    </fieldset>
+    <div class="painel__opcoes">
+      <label class="interruptor"><span><strong>Modo escuro</strong><small>Fundo escuro, menos brilho</small></span><input type="checkbox" role="switch" data-opcao="escuro"></label>
+      <label class="interruptor"><span><strong>Alto contraste</strong><small>Preto e amarelo, contraste máximo</small></span><input type="checkbox" role="switch" data-opcao="contraste"></label>
+      <label class="interruptor"><span><strong>Destacar links</strong><small>Sublinha todos os links</small></span><input type="checkbox" role="switch" data-opcao="links"></label>
+      <label class="interruptor"><span><strong>Espaçamento maior</strong><small>Mais espaço entre linhas e letras</small></span><input type="checkbox" role="switch" data-opcao="espaco"></label>
+      <label class="interruptor"><span><strong>Fonte para leitura fácil</strong><small>Usa a fonte Atkinson Hyperlegible</small></span><input type="checkbox" role="switch" data-opcao="leitura"></label>
+      <label class="interruptor"><span><strong>Reduzir animações</strong><small>Para o carrossel e as transições</small></span><input type="checkbox" role="switch" data-opcao="animacoes"></label>
+    </div>
+    <button class="botao botao--contorno" id="restaurarPadrao">Restaurar padrão</button>
+  </aside>
 
   <script src="assets/js/script.js"></script>
 </body>

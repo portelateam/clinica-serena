@@ -295,9 +295,103 @@ function iniciarTema() {
   }
 }
 
+/* ---------- Painel de acessibilidade ---------- */
+var CLASSES_OPCOES = {
+  contraste: 'alto-contraste',
+  links: 'destacar-links',
+  espaco: 'espaco-maior',
+  leitura: 'leitura-facil',
+  animacoes: 'reduzir-animacoes'
+};
+var TAMANHOS = [90, 100, 112, 125, 140];
+
+function aplicarPreferencias() {
+  var html = document.documentElement;
+  var prefs = JSON.parse(armazenamento.ler('serena-acessibilidade') || '{}');
+  Object.keys(CLASSES_OPCOES).forEach(function (op) {
+    html.classList.toggle(CLASSES_OPCOES[op], !!prefs[op]);
+    var input = $('[data-opcao="' + op + '"]');
+    if (input) input.checked = !!prefs[op];
+  });
+  var tamanho = prefs.tamanho || 100;
+  html.style.fontSize = tamanho + '%';
+  var saida = $('#tamanhoAtual');
+  if (saida) saida.textContent = tamanho + '%';
+  return prefs;
+}
+
+function iniciarAcessibilidade() {
+  var prefs = aplicarPreferencias();
+  var painel = $('#painelAcessibilidade');
+  var fundo = $('#painelFundo');
+  var botao = $('#botaoAcessibilidade');
+  if (!painel) return;
+
+  function salvar() {
+    armazenamento.gravar('serena-acessibilidade', JSON.stringify(prefs));
+    aplicarPreferencias();
+  }
+
+  function abrir() {
+    painel.hidden = false;
+    fundo.hidden = false;
+    if (botao) botao.setAttribute('aria-expanded', 'true');
+    $('#fecharPainel').focus();
+  }
+  function fechar() {
+    painel.hidden = true;
+    fundo.hidden = true;
+    if (botao) { botao.setAttribute('aria-expanded', 'false'); botao.focus(); }
+  }
+
+  if (botao) botao.addEventListener('click', abrir);
+  $$('[data-abrir-acessibilidade]').forEach(function (link) {
+    link.addEventListener('click', function (e) { e.preventDefault(); abrir(); });
+  });
+  $('#fecharPainel').addEventListener('click', fechar);
+  fundo.addEventListener('click', fechar);
+
+  // Esc fecha, e o Tab fica preso dentro do painel enquanto ele está aberto
+  painel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fechar();
+    if (e.key !== 'Tab') return;
+    var focaveis = $$('button, input, [href]', painel);
+    var primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+  });
+
+  $$('[data-opcao]', painel).forEach(function (input) {
+    input.addEventListener('change', function () {
+      var op = input.dataset.opcao;
+      if (op === 'escuro') { aplicarTema(input.checked ? 'escuro' : 'claro'); return; }
+      prefs[op] = input.checked;
+      salvar();
+      if (op === 'animacoes') document.dispatchEvent(new Event('serena:animacoes'));
+    });
+  });
+
+  $$('[data-fonte]', painel).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = TAMANHOS.indexOf(prefs.tamanho || 100) + Number(b.dataset.fonte);
+      prefs.tamanho = TAMANHOS[Math.max(0, Math.min(TAMANHOS.length - 1, i))];
+      salvar();
+    });
+  });
+
+  $('#restaurarPadrao').addEventListener('click', function () {
+    prefs = {};
+    salvar();
+    aplicarTema('claro');
+    document.dispatchEvent(new Event('serena:animacoes'));
+  });
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   iniciarTema();
+
+  iniciarAcessibilidade();
 
   iniciarBusca();
 
