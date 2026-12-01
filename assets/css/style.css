@@ -375,3 +375,31 @@ main:focus { outline: none; }
 .rodape a:hover { text-decoration: underline; }
 .rodape__copy { border-top: 1px solid rgba(231, 242, 239, 0.25); margin-top: 2rem; padding-top: 1.5rem; font-size: 0.9rem; }
 
+/* ---------- 5. Tema escuro ---------- */
+[data-tema="escuro"] {
+  --cor-fundo: #0C1A1D;
+  --cor-superficie: #13262A;
+  --cor-superficie-alt: #1B3338;
+  --cor-texto: #E7F2EF;
+  --cor-texto-suave: #A9BEBF;
+  --cor-primaria: #4FD1C0;
+  --cor-primaria-hover: #7FE0D3;
+  --cor-sobre-primaria: #0C1A1D;
+  --cor-destaque: #8DB8F2;
+  --cor-borda: #2A4449;
+  --cor-pessego: #7A4A2E;
+  --cor-erro: #FF9B8F;
+  --cor-rodape: #13262A;
+  --cor-texto-rodape: #E7F2EF;
+  --cor-foco: #8DB8F2;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+[data-tema="escuro"] .resultados mark { color: #E7F2EF; }
+.icone-sol { display: none; }
+[data-tema="escuro"] .icone-sol { display: block; }
+[data-tema="escuro"] .icone-lua { display: none; }
+/* Imagens SVG ficam um pouco mais escuras no tema escuro, para não ofuscar */
+[data-tema="escuro"] .hero__arte img,
+[data-tema="escuro"] .slide img,
+[data-tema="escuro"] .medico img { filter: brightness(0.85); }
+

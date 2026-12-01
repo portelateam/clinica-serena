@@ -271,8 +271,33 @@ function iniciarFormulario() {
   });
 }
 
+/* ---------- Modo claro / escuro ---------- */
+function aplicarTema(tema) {
+  document.documentElement.setAttribute('data-tema', tema);
+  armazenamento.gravar('serena-tema', tema);
+  var botao = $('#botaoTema');
+  if (botao) botao.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
+  var opcao = $('[data-opcao="escuro"]');
+  if (opcao) opcao.checked = tema === 'escuro';
+}
+
+function iniciarTema() {
+  var salvo = armazenamento.ler('serena-tema');
+  // Sem escolha salva, segue a preferência do sistema operacional
+  if (!salvo) salvo = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+  aplicarTema(salvo);
+  var botao = $('#botaoTema');
+  if (botao) {
+    botao.addEventListener('click', function () {
+      var atual = document.documentElement.getAttribute('data-tema');
+      aplicarTema(atual === 'escuro' ? 'claro' : 'escuro');
+    });
+  }
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
+  iniciarTema();
 
   iniciarBusca();
 
