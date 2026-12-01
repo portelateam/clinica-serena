@@ -387,6 +387,37 @@ function iniciarAcessibilidade() {
   });
 }
 
+/* ---------- Página de login ---------- */
+function iniciarLogin() {
+  var form = $('#formLogin');
+  if (!form) return;
+  var senha = $('#senha');
+  var mostrar = $('#mostrarSenha');
+  var retorno = $('#retornoLogin');
+
+  mostrar.addEventListener('click', function () {
+    var visivel = senha.type === 'text';
+    senha.type = visivel ? 'password' : 'text';
+    mostrar.textContent = visivel ? 'Mostrar' : 'Ocultar';
+    mostrar.setAttribute('aria-pressed', visivel ? 'false' : 'true');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.elements.email;
+    var erroEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value) ? '' : 'Digite o e-mail cadastrado, como nome@email.com.';
+    var erroSenha = senha.value.length >= 6 ? '' : 'A senha tem no mínimo 6 caracteres.';
+    $('#erro-email').textContent = erroEmail;
+    $('#erro-senha').textContent = erroSenha;
+    email.setAttribute('aria-invalid', erroEmail ? 'true' : 'false');
+    senha.setAttribute('aria-invalid', erroSenha ? 'true' : 'false');
+    if (erroEmail) { email.focus(); return; }
+    if (erroSenha) { senha.focus(); return; }
+    // Projeto sem back-end: o login é só demonstração
+    retorno.textContent = 'Login de demonstração feito. Num site real, aqui abriria a área do paciente.';
+  });
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   iniciarTema();
@@ -399,4 +430,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
   iniciarFormulario();
 
+  iniciarLogin();
 });

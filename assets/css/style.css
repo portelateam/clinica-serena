@@ -496,3 +496,43 @@ main:focus { outline: none; }
 .interruptor input:checked::before { transform: translateX(22px); }
 .painel .botao { margin-top: 1.25rem; }
 
+/* ---------- 7. Página de login ---------- */
+.pagina-login { min-height: 100vh; display: flex; flex-direction: column; }
+.login { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.login__lado {
+  background: var(--cor-primaria); color: var(--cor-sobre-primaria);
+  padding: 4rem 6vw;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+}
+.login__lado h1 { color: var(--cor-sobre-primaria); max-width: 14ch; }
+.login__lado p { max-width: 40ch; font-size: 1.1rem; }
+.login__lado .logo { color: var(--cor-sobre-primaria); }
+.login__area { display: grid; place-items: center; padding: 3rem 1.5rem; }
+.login__cartao {
+  width: min(460px, 100%);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  padding: 2.5rem;
+}
+.login__cartao h2 { font-size: 2rem; margin-bottom: 0.25rem; }
+.login__cartao .campo { margin-top: 1.25rem; }
+.senha { position: relative; }
+.senha input { padding-right: 6rem; }
+.senha__mostrar {
+  position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+  min-height: 40px; padding: 0 0.75rem;
+  border: 0; background: transparent; color: var(--cor-destaque);
+  font: 600 0.9rem var(--fonte-texto); cursor: pointer;
+}
+.login__linha { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.95rem; }
+.login__linha .campo--checkbox label { font-size: 0.95rem; }
+.login__cartao .botao { width: 100%; margin-top: 1.5rem; }
+.login__rodape { margin-top: 1.25rem; font-size: 0.95rem; color: var(--cor-texto-suave); }
+.login__acoes { position: absolute; top: 1.25rem; right: 1.25rem; display: flex; gap: 0.5rem; }
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login__lado { padding: 5rem 1.5rem 2.5rem; }
+  .login__lado h1 { font-size: 2rem; }
+}
+
