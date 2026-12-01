@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480"><rect width="1200" height="480" fill="#E6F2EF"/><rect y="340" width="1200" height="140" fill="#CFE0DC"/><rect x="120" y="70" width="260" height="170" rx="16" fill="#FFFFFF"/><path d="M250 70v170M120 155h260" stroke="#E6F2EF" stroke-width="6"/>
+<rect x="470" y="90" width="260" height="60" rx="14" fill="#FFFFFF"/><text x="600" y="130" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="26" fill="#10262E">Recepção</text>
+<rect x="390" y="230" width="420" height="140" rx="18" fill="#0E7468"/><rect x="390" y="230" width="420" height="22" rx="10" fill="#0A5C53"/>
+<rect x="840" y="270" width="120" height="70" rx="20" fill="#1F4E8C"/><rect x="840" y="250" width="120" height="40" rx="16" fill="#BFD7F5"/>
+<ellipse cx="1050" cy="230" rx="45" ry="70" fill="#7BB89F"/><rect x="1035" y="290" width="30" height="60" rx="6" fill="#F6C9A8"/></svg>

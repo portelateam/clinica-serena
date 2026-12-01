@@ -125,9 +125,90 @@ function iniciarBusca() {
   mostrarResultados();
 }
 
+/* ---------- Carrossel ---------- */
+function iniciarCarrossel() {
+  var trilho = $('#carrosselTrilho');
+  if (!trilho) return;
+  var slides = $$('.slide', trilho);
+  var pontos = $('#carrosselPontos');
+  var botaoPausa = $('#carrosselPausa');
+  var atual = 0;
+  var timer = null;
+  var pausadoPeloUsuario = false;
+
+  slides.forEach(function (slide, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ': ' + slide.querySelector('strong').textContent);
+    b.addEventListener('click', function () { irPara(i); });
+    pontos.appendChild(b);
+  });
+
+  function irPara(i) {
+    atual = (i + slides.length) % slides.length;
+    trilho.style.transform = 'translateX(-' + atual * 100 + '%)';
+    slides.forEach(function (s, j) {
+      s.setAttribute('aria-hidden', j === atual ? 'false' : 'true');
+      // tira os links/imagens escondidos da ordem do teclado
+      s.inert = j !== atual;
+    });
+    $$('button', pontos).forEach(function (b, j) {
+      if (j === atual) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function animacoesReduzidas() {
+    return document.documentElement.classList.contains('reduzir-animacoes') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function tocar() {
+    parar();
+    if (pausadoPeloUsuario || animacoesReduzidas()) return;
+    timer = setInterval(function () { irPara(atual + 1); }, 6000);
+  }
+  function parar() { clearInterval(timer); timer = null; }
+
+  $('#carrosselAnterior').addEventListener('click', function () { irPara(atual - 1); });
+  $('#carrosselProximo').addEventListener('click', function () { irPara(atual + 1); });
+
+  botaoPausa.addEventListener('click', function () {
+    pausadoPeloUsuario = !pausadoPeloUsuario;
+    botaoPausa.setAttribute('aria-pressed', pausadoPeloUsuario ? 'true' : 'false');
+    botaoPausa.textContent = pausadoPeloUsuario ? 'Continuar' : 'Pausar';
+    if (pausadoPeloUsuario) parar(); else tocar();
+  });
+
+  // Pausa quando o mouse ou o foco do teclado está no carrossel (WCAG 2.2.2)
+  var caixa = $('#carrossel');
+  caixa.addEventListener('mouseenter', parar);
+  caixa.addEventListener('mouseleave', tocar);
+  caixa.addEventListener('focusin', parar);
+  caixa.addEventListener('focusout', tocar);
+
+  // Arrastar com o dedo no celular
+  var inicioX = null;
+  trilho.addEventListener('touchstart', function (e) { inicioX = e.touches[0].clientX; }, { passive: true });
+  trilho.addEventListener('touchend', function (e) {
+    if (inicioX === null) return;
+    var diferenca = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(diferenca) > 50) irPara(atual + (diferenca < 0 ? 1 : -1));
+    inicioX = null;
+  });
+
+  // O painel de acessibilidade avisa quando "reduzir animações" muda
+  document.addEventListener('serena:animacoes', tocar);
+
+  irPara(0);
+  tocar();
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
 
   iniciarBusca();
+
+  iniciarCarrossel();
 
 });

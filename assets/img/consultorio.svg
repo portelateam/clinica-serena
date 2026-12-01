@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480"><rect width="1200" height="480" fill="#E6F2EF"/><rect y="340" width="1200" height="140" fill="#CFE0DC"/><rect x="760" y="60" width="320" height="200" rx="16" fill="#FFFFFF"/><path d="M920 60v200" stroke="#E6F2EF" stroke-width="8"/><circle cx="1010" cy="120" r="30" fill="#FFE9A8"/>
+<rect x="140" y="250" width="380" height="24" rx="8" fill="#10262E"/><rect x="160" y="274" width="20" height="100" fill="#10262E"/><rect x="480" y="274" width="20" height="100" fill="#10262E"/>
+<rect x="200" y="190" width="120" height="70" rx="8" fill="#1F4E8C"/><rect x="250" y="255" width="20" height="10" fill="#1F4E8C"/>
+<rect x="560" y="280" width="380" height="50" rx="20" fill="#0E7468"/><rect x="560" y="250" width="110" height="50" rx="20" fill="#F6C9A8"/><rect x="590" y="330" width="16" height="60" fill="#10262E"/><rect x="900" y="330" width="16" height="60" fill="#10262E"/>
+<circle cx="380" cy="120" r="46" fill="#FFFFFF"/><path d="M380 95v25l18 12" stroke="#10262E" stroke-width="6" stroke-linecap="round" fill="none"/></svg>

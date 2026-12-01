@@ -188,6 +188,46 @@
       </div>
     </section>
 
+    <!-- ===== ESTRUTURA (CARROSSEL) ===== -->
+    <section class="secao" id="estrutura" aria-labelledby="titulo-estrutura">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="sobretitulo">Nossa estrutura</p>
+          <h2 id="titulo-estrutura">Conheça a clínica por dentro</h2>
+        </div>
+        <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos da estrutura da clínica">
+          <div class="carrossel__trilho" id="carrosselTrilho" aria-live="off">
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+              <img src="assets/img/recepcao.svg" alt="Recepção com balcão verde, poltronas e plantas" width="1200" height="480">
+              <figcaption><strong>Recepção</strong> Ambiente climatizado, com acessibilidade e Wi-Fi.</figcaption>
+            </figure>
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+              <img src="assets/img/consultorio.svg" alt="Consultório com mesa, maca e janela ampla" width="1200" height="480">
+              <figcaption><strong>Consultórios</strong> Salas reservadas, com isolamento acústico.</figcaption>
+            </figure>
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+              <img src="assets/img/laboratorio.svg" alt="Laboratório com bancada, microscópio e tubos de ensaio" width="1200" height="480">
+              <figcaption><strong>Laboratório</strong> Coleta de exames no próprio prédio, a partir das 7h.</figcaption>
+            </figure>
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+              <img src="assets/img/espera.svg" alt="Sala de espera infantil com brinquedos e tapete colorido" width="1200" height="480">
+              <figcaption><strong>Espaço kids</strong> Sala de espera pensada para as crianças.</figcaption>
+            </figure>
+          </div>
+          <button class="carrossel__seta carrossel__seta--esq" id="carrosselAnterior" aria-label="Foto anterior">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="carrossel__seta carrossel__seta--dir" id="carrosselProximo" aria-label="Próxima foto">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="carrossel__controles">
+            <button class="carrossel__pausa" id="carrosselPausa" aria-pressed="false">Pausar</button>
+            <div class="carrossel__pontos" id="carrosselPontos" aria-label="Escolher foto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ===== RODAPÉ ===== -->

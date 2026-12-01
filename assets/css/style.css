@@ -257,6 +257,57 @@ main:focus { outline: none; }
 }
 .passo p { color: var(--cor-texto-suave); margin: 0; }
 
+/* Carrossel */
+.carrossel {
+  position: relative; overflow: hidden;
+  border-radius: 28px;
+  background: var(--cor-superficie-alt);
+}
+.carrossel__trilho { display: flex; transition: transform 0.5s ease; }
+.slide { min-width: 100%; margin: 0; position: relative; }
+.slide img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.slide figcaption {
+  position: absolute; left: 2rem; bottom: 2rem;
+  max-width: 70%;
+  background: var(--cor-superficie); color: var(--cor-texto-suave);
+  padding: 1rem 1.25rem; border-radius: 16px; font-size: 0.95rem;
+}
+.slide figcaption strong { display: block; color: var(--cor-texto); }
+.carrossel__seta {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie); color: var(--cor-texto);
+  cursor: pointer;
+}
+.carrossel__seta--esq { left: 1.25rem; }
+.carrossel__seta--dir { right: 1.25rem; }
+.carrossel__controles {
+  position: absolute; right: 1.5rem; bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--cor-superficie);
+  padding: 0.4rem 0.6rem; border-radius: 999px;
+}
+.carrossel__pausa {
+  border: 0; background: transparent; color: var(--cor-destaque);
+  font: 600 0.9rem var(--fonte-texto); cursor: pointer;
+  padding: 0.4rem 0.6rem; min-height: 36px;
+}
+.carrossel__pontos { display: flex; gap: 0.4rem; }
+.carrossel__pontos button {
+  width: 24px; height: 24px; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+  display: grid; place-items: center;
+}
+.carrossel__pontos button::before {
+  content: ""; width: 10px; height: 10px; border-radius: 5px;
+  background: var(--cor-texto-suave);
+  transition: width var(--transicao);
+}
+.carrossel__pontos button[aria-current="true"]::before { width: 22px; background: var(--cor-primaria); }
+
 /* Rodapé */
 .rodape { background: var(--cor-rodape); color: var(--cor-texto-rodape); padding: 3.5rem 0 2rem; }
 .rodape__marca { font: 700 1.25rem var(--fonte-titulo); margin-bottom: 0.5rem; }
