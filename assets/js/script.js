@@ -418,11 +418,31 @@ function iniciarLogin() {
   });
 }
 
+/* ---------- Menu no celular ---------- */
+function iniciarMenu() {
+  var botao = $('#menuBotao');
+  var menu = $('#menuPrincipal');
+  if (!botao) return;
+  botao.addEventListener('click', function () {
+    var aberto = menu.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    botao.querySelector('.visualmente-oculto').textContent = aberto ? 'Fechar menu' : 'Abrir menu';
+  });
+  $$('a', menu).forEach(function (link) {
+    link.addEventListener('click', function () {
+      menu.classList.remove('aberto');
+      botao.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   iniciarTema();
 
   iniciarAcessibilidade();
+
+  iniciarMenu();
 
   iniciarBusca();
 

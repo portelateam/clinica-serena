@@ -536,3 +536,50 @@ main:focus { outline: none; }
   .login__lado h1 { font-size: 2rem; }
 }
 
+/* ---------- 8. Responsivo (celular e tablet) ---------- */
+.menu-botao {
+  display: none;
+  width: 44px; height: 44px;
+  border: 1px solid var(--cor-borda); border-radius: 12px;
+  background: var(--cor-superficie); cursor: pointer;
+  place-items: center;
+}
+.menu-botao__barras, .menu-botao__barras::before, .menu-botao__barras::after {
+  display: block; width: 20px; height: 2px; background: var(--cor-texto); border-radius: 2px; position: relative;
+}
+.menu-botao__barras::before, .menu-botao__barras::after { content: ""; position: absolute; left: 0; }
+.menu-botao__barras::before { top: -6px; }
+.menu-botao__barras::after { top: 6px; }
+
+@media (max-width: 1100px) {
+  .esconder-celular { display: none; }
+}
+@media (max-width: 991px) {
+  .menu-botao { display: grid; order: 3; }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+    display: none;
+  }
+  .menu.aberto { display: block; }
+  .menu ul { flex-direction: column; gap: 0; padding: 0.5rem 1.5rem 1rem; }
+  .menu a { display: block; padding: 0.75rem 0; }
+  .cabecalho__linha { position: relative; }
+  .acoes { margin-left: auto; }
+  .hero { padding: 3rem 0; }
+  .slide img { aspect-ratio: 4 / 3; }
+  .slide figcaption { left: 1rem; right: 1rem; bottom: 4.5rem; max-width: none; }
+  .carrossel__seta { top: 40%; }
+}
+@media (max-width: 575px) {
+  .logo span { font-size: 1.1rem; }
+  .acoes .botao { padding: 0.6rem 1rem; }
+  .acoes { gap: 0.4rem; }
+  .numeros { gap: 1.5rem; }
+  .busca, .formulario, .informacoes { padding: 1.5rem; }
+  .secao { padding: 3.5rem 0; }
+}
+@media (max-width: 420px) {
+  .logo span { display: none; }
+}
