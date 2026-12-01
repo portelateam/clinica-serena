@@ -219,22 +219,30 @@
         </div>
         <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos da estrutura da clínica">
           <div class="carrossel__trilho" id="carrosselTrilho" aria-live="off">
-            <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+              <figure>
               <img src="assets/img/recepcao.svg" alt="Recepção com balcão verde, poltronas e plantas" width="1200" height="480">
               <figcaption><strong>Recepção</strong> Ambiente climatizado, com acessibilidade e Wi-Fi.</figcaption>
             </figure>
-            <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+              <figure>
               <img src="assets/img/consultorio.svg" alt="Consultório com mesa, maca e janela ampla" width="1200" height="480">
               <figcaption><strong>Consultórios</strong> Salas reservadas, com isolamento acústico.</figcaption>
             </figure>
-            <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+              <figure>
               <img src="assets/img/laboratorio.svg" alt="Laboratório com bancada, microscópio e tubos de ensaio" width="1200" height="480">
               <figcaption><strong>Laboratório</strong> Coleta de exames no próprio prédio, a partir das 7h.</figcaption>
             </figure>
-            <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+              <figure>
               <img src="assets/img/espera.svg" alt="Sala de espera infantil com brinquedos e tapete colorido" width="1200" height="480">
               <figcaption><strong>Espaço kids</strong> Sala de espera pensada para as crianças.</figcaption>
             </figure>
+            </div>
           </div>
           <button class="carrossel__seta carrossel__seta--esq" id="carrosselAnterior" aria-label="Foto anterior">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -394,7 +402,7 @@
 
   <!-- ===== PAINEL DE ACESSIBILIDADE ===== -->
   <div class="painel-fundo" id="painelFundo" hidden></div>
-  <aside class="painel" id="painelAcessibilidade" role="dialog" aria-modal="true" aria-labelledby="titulo-painel" hidden>
+  <div class="painel" id="painelAcessibilidade" role="dialog" aria-modal="true" aria-labelledby="titulo-painel" hidden>
     <div class="painel__cabeca">
       <h2 id="titulo-painel">Acessibilidade</h2>
       <button class="painel__fechar" id="fecharPainel">Fechar <span aria-hidden="true">✕</span></button>
@@ -403,9 +411,9 @@
     <fieldset class="painel__grupo">
       <legend>Tamanho do texto</legend>
       <div class="painel__fonte">
-        <button data-fonte="-1" aria-label="Diminuir texto">A−</button>
+        <button data-fonte="-1">A−<span class="visualmente-oculto"> diminuir texto</span></button>
         <output id="tamanhoAtual" aria-live="polite">100%</output>
-        <button data-fonte="1" aria-label="Aumentar texto">A+</button>
+        <button data-fonte="1">A+<span class="visualmente-oculto"> aumentar texto</span></button>
       </div>
     </fieldset>
     <div class="painel__opcoes">
@@ -417,7 +425,7 @@
       <label class="interruptor"><span><strong>Reduzir animações</strong><small>Para o carrossel e as transições</small></span><input type="checkbox" role="switch" data-opcao="animacoes"></label>
     </div>
     <button class="botao botao--contorno" id="restaurarPadrao">Restaurar padrão</button>
-  </aside>
+  </div>
 
   <script src="assets/js/script.js"></script>
 </body>
