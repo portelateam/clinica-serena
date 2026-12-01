@@ -228,6 +228,35 @@ main:focus { outline: none; }
 }
 .resultados mark { background: var(--cor-pessego); color: #10262E; border-radius: 3px; }
 
+/* Cartões de especialidade */
+.cartao {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 1.75rem;
+}
+.cartao__icone {
+  display: grid; place-items: center;
+  width: 52px; height: 52px; margin-bottom: 1rem;
+  border-radius: var(--raio-medio);
+  background: var(--cor-superficie-alt); color: var(--cor-primaria);
+}
+.cartao p { color: var(--cor-texto-suave); flex: 1; }
+
+/* Cartões explicativos (passos) */
+.passos { list-style: none; padding: 0; }
+.passo { height: 100%; background: var(--cor-superficie-alt); border-radius: 20px; padding: 1.75rem; }
+.passo__numero {
+  display: inline-grid; place-items: center;
+  min-width: 40px; height: 36px; margin-bottom: 0.9rem;
+  border-radius: 999px;
+  background: var(--cor-primaria); color: var(--cor-sobre-primaria);
+  font: 700 1.1rem var(--fonte-titulo);
+}
+.passo p { color: var(--cor-texto-suave); margin: 0; }
+
 /* Rodapé */
 .rodape { background: var(--cor-rodape); color: var(--cor-texto-rodape); padding: 3.5rem 0 2rem; }
 .rodape__marca { font: 700 1.25rem var(--fonte-titulo); margin-bottom: 0.5rem; }
