@@ -72,6 +72,29 @@
       </div>
     </section>
 
+    <!-- ===== BUSCA COM ABAS ===== -->
+    <section class="secao secao--busca" aria-labelledby="titulo-busca">
+      <div class="container">
+        <div class="busca">
+          <h2 id="titulo-busca" class="busca__titulo">O que você procura?</h2>
+          <div class="abas" role="tablist" aria-label="Tipo de busca">
+            <button class="aba" role="tab" id="aba-especialidades" aria-selected="true" aria-controls="painel-busca" data-tipo="especialidades">Especialidades</button>
+            <button class="aba" role="tab" id="aba-medicos" aria-selected="false" aria-controls="painel-busca" data-tipo="medicos" tabindex="-1">Médicos</button>
+            <button class="aba" role="tab" id="aba-exames" aria-selected="false" aria-controls="painel-busca" data-tipo="exames" tabindex="-1">Exames</button>
+          </div>
+          <div id="painel-busca" role="tabpanel" aria-labelledby="aba-especialidades">
+            <label for="campoBusca" class="visualmente-oculto">Buscar</label>
+            <div class="campo-busca">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="campoBusca" placeholder="Digite uma especialidade, ex.: cardiologia" autocomplete="off">
+            </div>
+            <p class="busca__contagem" id="contagemBusca" aria-live="polite"></p>
+            <ul class="resultados" id="resultadosBusca"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ===== RODAPÉ ===== -->
