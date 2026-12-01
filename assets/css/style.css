@@ -165,7 +165,7 @@ main:focus { outline: none; }
 .numeros dd { margin: 0; font: 700 1.75rem var(--fonte-titulo); color: var(--cor-primaria); }
 .numeros dt { font-size: 0.9rem; color: var(--cor-texto-suave); }
 .hero__arte { position: relative; }
-.hero__arte img { border-radius: 32px; width: 100%; }
+.hero__arte img { border-radius: 32px; width: 100%; aspect-ratio: 7 / 6; object-fit: cover; }
 .cartao-flutuante {
   position: absolute; top: 1.5rem; left: 1.5rem;
   display: flex; flex-direction: column;
@@ -266,7 +266,8 @@ main:focus { outline: none; }
 .carrossel__trilho { display: flex; transition: transform 0.5s ease; }
 .slide { min-width: 100%; position: relative; }
 .slide figure { margin: 0; }
-.slide img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; }
+.slide img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; object-position: center 40%; }
+.slide img.foco-topo { object-position: center 12%; }
 .slide figcaption {
   position: absolute; left: 2rem; bottom: 2rem;
   max-width: 70%;
@@ -317,7 +318,7 @@ main:focus { outline: none; }
   border-radius: 20px;
   padding: 1.25rem 1.25rem 1.5rem;
 }
-.medico img { width: 100%; border-radius: var(--raio-medio); margin-bottom: 1rem; }
+.medico img { width: 100%; aspect-ratio: 230 / 200; object-fit: cover; object-position: center top; border-radius: var(--raio-medio); margin-bottom: 1rem; }
 .medico h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
 .medico p { color: var(--cor-texto-suave); font-size: 0.92rem; margin: 0; }
 
@@ -423,7 +424,7 @@ main:focus { outline: none; }
   --cor-foco: #00E5FF;
 }
 .alto-contraste .resultados mark { color: #000; }
-.alto-contraste img { filter: grayscale(1) contrast(1.2) !important; }
+.alto-contraste img { filter: contrast(1.15) !important; }
 .destacar-links a:not(.botao) { text-decoration: underline !important; text-underline-offset: 3px; }
 .espaco-maior { --entrelinha: 1.9; --espaco-letra: 0.04em; }
 .espaco-maior p { word-spacing: 0.12em; }

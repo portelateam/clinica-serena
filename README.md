@@ -7,7 +7,7 @@ Site de uma clínica de saúde fictícia, feito para o Projeto Final de **Desenv
 - **Repositório:** https://github.com/portelateam/clinica-serena
 - **Protótipo no Figma:** https://www.figma.com/design/SQ1l8pUGT5Rl67EUnfGdb8
 
-A Clínica Serena não existe. Nomes de médicos, CRM, endereço e telefones são inventados para o trabalho.
+A Clínica Serena não existe. Nomes de médicos, CRM, endereço e telefones são inventados para o trabalho. As fotos são do **Adobe Stock**, com licença gratuita; as pessoas nelas são modelos, não médicos da clínica.
 
 ## O que tem no site
 
@@ -16,8 +16,8 @@ A Clínica Serena não existe. Nomes de médicos, CRM, endereço e telefones sã
 | Cartões | Especialidades (6 cartões) e Médicos (4 cartões) |
 | Cartões explicativos | "Agendar é simples", com os 3 passos numerados |
 | Abas de pesquisa | "O que você procura?": 3 abas (Especialidades, Médicos, Exames) e um campo que filtra a lista enquanto você digita |
-| Carrossel de imagens | "Conheça a clínica por dentro": 4 fotos, setas, indicadores, botão de pausa e arrastar no celular |
-| Imagens | Logo, ilustração do hero, 4 imagens do carrossel e 4 dos médicos, todas em SVG feitas para o projeto |
+| Carrossel de imagens | "Conheça a clínica por dentro": 4 fotos (recepção, consultório, laboratório e pediatria), setas, indicadores, botão de pausa e arrastar no celular |
+| Imagens | 9 fotos do Adobe Stock (hero, carrossel e médicos) e o logo em SVG feito para o projeto |
 | Contato com formulário | Seção Contato: validação, máscara de telefone, contador de caracteres e aceite da LGPD |
 | Modo claro/escuro | Botão da lua/sol no cabeçalho e no painel de acessibilidade |
 | Aba de acessibilidade | Botão com o bonequinho: tamanho do texto, alto contraste, destacar links, espaçamento, fonte de leitura fácil e reduzir animações |
@@ -32,6 +32,7 @@ A Clínica Serena não existe. Nomes de médicos, CRM, endereço e telefones sã
 - **JavaScript** puro, sem biblioteca
 - **Google Fonts:** Poppins (títulos), Inter (texto) e Atkinson Hyperlegible (opção de leitura fácil)
 - **Figma** para o guia de estilo e as telas antes do código
+- **Adobe Stock** (pela integração do Claude com a Adobe) para as fotos, todas da coleção gratuita
 - **Git + GitHub + GitHub Pages** para versões e publicação
 - **axe-core** para testar a acessibilidade (WCAG 2.1 AA)
 
@@ -48,7 +49,9 @@ clinica-serena/
     │   └── style.css
     ├── js/
     │   └── script.js
-    └── img/                logo, favicon e ilustrações em SVG
+    └── img/
+        ├── logo.svg, logo-branco.svg, favicon.svg
+        └── fotos/          9 fotos do Adobe Stock em JPG otimizado
 ```
 
 ## Paleta de cores
@@ -84,6 +87,7 @@ Cada passo virou um commit, na ordem do histórico do GitHub.
 11. **Responsivo.** Abaixo de 992 px o menu vira botão (`aria-expanded`). As colunas do Bootstrap empilham sozinhas, e o carrossel muda a proporção da imagem.
 12. **Correções WCAG.** Rodei o axe-core nas duas páginas, nos temas claro, escuro e alto contraste, com o formulário mostrando erros e com o painel aberto. Ele apontou três coisas: `role="group"` não pode ficar num `<figure>`, `role="dialog"` não pode ficar num `<aside>`, e os botões "A−/A+" tinham nome acessível diferente do texto visível. Corrigi e o resultado ficou em **0 violações** em todos os cenários.
 13. **README** (este arquivo) e publicação no GitHub Pages.
+14. **Fotos reais.** Troquei as ilustrações do hero, do carrossel e dos médicos por fotos gratuitas do Adobe Stock. Recortei e comprimi cada uma (o conjunto todo tem menos de 800 KB). A foto da pediatria tem um ajuste de `object-position` para não cortar os rostos no carrossel. Depois da troca, o axe-core continuou com 0 violações.
 
 ## Como rodar
 
