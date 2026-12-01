@@ -268,6 +268,76 @@
       </div>
     </section>
 
+    <!-- ===== CONTATO (FORMULÁRIO) ===== -->
+    <section class="secao" id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="sobretitulo">Contato</p>
+          <h2 id="titulo-contato">Fale com a gente</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <form class="formulario" id="formContato" novalidate>
+              <p class="formulario__aviso">Campos com * são obrigatórios.</p>
+              <div class="row g-3">
+                <div class="col-md-6 campo">
+                  <label for="nome">Nome completo *</label>
+                  <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
+                  <p class="campo__erro" id="erro-nome"></p>
+                </div>
+                <div class="col-md-6 campo">
+                  <label for="email">E-mail *</label>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="erro-email">
+                  <p class="campo__erro" id="erro-email"></p>
+                </div>
+                <div class="col-md-6 campo">
+                  <label for="telefone">Telefone</label>
+                  <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(61) 90000-0000" aria-describedby="erro-telefone">
+                  <p class="campo__erro" id="erro-telefone"></p>
+                </div>
+                <div class="col-md-6 campo">
+                  <label for="especialidade">Especialidade *</label>
+                  <select id="especialidade" name="especialidade" required aria-describedby="erro-especialidade">
+                    <option value="">Selecione</option>
+                    <option>Clínica geral</option>
+                    <option>Cardiologia</option>
+                    <option>Pediatria</option>
+                    <option>Dermatologia</option>
+                    <option>Ortopedia</option>
+                    <option>Nutrição</option>
+                  </select>
+                  <p class="campo__erro" id="erro-especialidade"></p>
+                </div>
+                <div class="col-12 campo">
+                  <label for="mensagem">Mensagem</label>
+                  <textarea id="mensagem" name="mensagem" rows="4" maxlength="500" aria-describedby="contador-mensagem"></textarea>
+                  <p class="campo__ajuda" id="contador-mensagem">0 de 500 caracteres</p>
+                </div>
+                <div class="col-12 campo campo--checkbox">
+                  <input type="checkbox" id="consentimento" name="consentimento" required aria-describedby="erro-consentimento">
+                  <label for="consentimento">Aceito ser contatado pela clínica (LGPD) *</label>
+                  <p class="campo__erro" id="erro-consentimento"></p>
+                </div>
+              </div>
+              <button type="submit" class="botao botao--primario">Enviar mensagem</button>
+              <div class="formulario__retorno" id="retornoForm" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+          <div class="col-lg-4">
+            <aside class="informacoes" aria-label="Informações de contato">
+              <h3>Endereço</h3>
+              <p>Quadra fictícia 10, Bloco A<br>Brasília-DF</p>
+              <h3>Horário</h3>
+              <p>Seg. a sex.: 8h às 20h<br>Sáb.: 8h às 12h</p>
+              <h3>Telefone</h3>
+              <p><a href="tel:+556130000000">(61) 3000-0000</a></p>
+              <h3>WhatsApp</h3>
+              <p><a href="https://wa.me/5561900000000" target="_blank" rel="noopener">(61) 90000-0000<span class="visualmente-oculto"> (abre em nova aba)</span></a></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===== RODAPÉ ===== -->

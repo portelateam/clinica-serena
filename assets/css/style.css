@@ -320,6 +320,51 @@ main:focus { outline: none; }
 .medico h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
 .medico p { color: var(--cor-texto-suave); font-size: 0.92rem; margin: 0; }
 
+/* Formulário de contato */
+.formulario {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  padding: 2rem;
+}
+.formulario__aviso { color: var(--cor-texto-suave); font-size: 0.92rem; }
+.campo label { display: block; font-weight: 500; margin-bottom: 0.4rem; }
+.campo input, .campo select, .campo textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-fundo); color: var(--cor-texto);
+  font: 1rem var(--fonte-texto);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: 3px solid var(--cor-foco); outline-offset: 1px; border-color: var(--cor-primaria);
+}
+.campo [aria-invalid="true"] { border-color: var(--cor-erro); }
+.campo__erro { color: var(--cor-erro); font-size: 0.9rem; font-weight: 500; margin: 0.35rem 0 0; min-height: 0; }
+.campo__erro:empty { display: none; }
+.campo__ajuda { color: var(--cor-texto-suave); font-size: 0.85rem; margin: 0.35rem 0 0; }
+.campo--checkbox { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.campo--checkbox input { width: 22px; height: 22px; accent-color: var(--cor-primaria); }
+.campo--checkbox label { margin: 0; font-weight: 400; }
+.campo--checkbox .campo__erro { flex-basis: 100%; }
+.formulario .botao { margin-top: 1.5rem; }
+.formulario__retorno:not(:empty) {
+  margin-top: 1rem; padding: 1rem;
+  border-radius: 12px;
+  background: var(--cor-superficie-alt); color: var(--cor-texto);
+  font-weight: 500;
+}
+.informacoes {
+  height: 100%;
+  background: var(--cor-primaria); color: var(--cor-sobre-primaria);
+  border-radius: var(--raio-grande);
+  padding: 2rem;
+}
+.informacoes h3 { color: var(--cor-sobre-primaria); font: 600 1rem var(--fonte-texto); margin: 0 0 0.2rem; }
+.informacoes p { margin-bottom: 1.25rem; }
+.informacoes a { color: var(--cor-sobre-primaria); }
+
 /* Rodapé */
 .rodape { background: var(--cor-rodape); color: var(--cor-texto-rodape); padding: 3.5rem 0 2rem; }
 .rodape__marca { font: 700 1.25rem var(--fonte-titulo); margin-bottom: 0.5rem; }

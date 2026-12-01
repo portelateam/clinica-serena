@@ -204,11 +204,80 @@ function iniciarCarrossel() {
   tocar();
 }
 
+/* ---------- Formulário de contato ---------- */
+function iniciarFormulario() {
+  var form = $('#formContato');
+  if (!form) return;
+  var telefone = $('#telefone');
+  var mensagem = $('#mensagem');
+  var contador = $('#contador-mensagem');
+  var retorno = $('#retornoForm');
+
+  // Máscara de telefone: (61) 90000-0000
+  telefone.addEventListener('input', function () {
+    var n = telefone.value.replace(/\D/g, '').slice(0, 11);
+    var t = n;
+    if (n.length > 2) t = '(' + n.slice(0, 2) + ') ' + n.slice(2);
+    if (n.length > 7) t = '(' + n.slice(0, 2) + ') ' + n.slice(2, n.length - 4) + '-' + n.slice(n.length - 4);
+    telefone.value = t;
+  });
+
+  mensagem.addEventListener('input', function () {
+    contador.textContent = mensagem.value.length + ' de 500 caracteres';
+  });
+
+  var regras = {
+    nome: function (v) { return v.trim().split(/\s+/).length >= 2 ? '' : 'Digite nome e sobrenome.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Digite um e-mail válido, como nome@email.com.'; },
+    telefone: function (v) { return v === '' || v.replace(/\D/g, '').length >= 10 ? '' : 'Telefone incompleto. Use DDD + número.'; },
+    especialidade: function (v) { return v ? '' : 'Escolha uma especialidade.'; },
+    consentimento: function (v, el) { return el.checked ? '' : 'Marque o aceite para a clínica poder responder.'; }
+  };
+
+  function validarCampo(el) {
+    var regra = regras[el.name];
+    if (!regra) return true;
+    var erro = regra(el.value, el);
+    var caixaErro = $('#erro-' + el.name);
+    caixaErro.textContent = erro;
+    el.setAttribute('aria-invalid', erro ? 'true' : 'false');
+    return !erro;
+  }
+
+  Object.keys(regras).forEach(function (nome) {
+    var el = form.elements[nome];
+    el.addEventListener('blur', function () { if (el.value || el.type === 'checkbox') validarCampo(el); });
+    el.addEventListener('change', function () { if (el.getAttribute('aria-invalid') === 'true') validarCampo(el); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var primeiroErro = null;
+    Object.keys(regras).forEach(function (nome) {
+      var el = form.elements[nome];
+      if (!validarCampo(el) && !primeiroErro) primeiroErro = el;
+    });
+    if (primeiroErro) {
+      retorno.textContent = 'Confira os campos marcados em vermelho.';
+      primeiroErro.focus();
+      return;
+    }
+    // Sem servidor: só simula o envio (projeto acadêmico)
+    var nome = form.elements.nome.value.trim().split(' ')[0];
+    retorno.textContent = 'Mensagem enviada, ' + nome + '! A recepção responde em até 1 dia útil.';
+    form.reset();
+    contador.textContent = '0 de 500 caracteres';
+    $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+  });
+}
+
 /* ---------- Liga tudo quando a página carrega ---------- */
 document.addEventListener('DOMContentLoaded', function () {
 
   iniciarBusca();
 
   iniciarCarrossel();
+
+  iniciarFormulario();
 
 });
